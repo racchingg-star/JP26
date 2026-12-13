@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本退稅新制攻略 （2026不要岡山要姫路版）</title>
+  <style>
+    :root {
+      --jp-indigo: #0d2b52;
+      --jp-royal: #164b8a;
+      --jp-sky: #2575c0;
+      --jp-ice: #eef6fc;
+      --jp-mist: #f4f8fc;
+      --jp-border: #c9ddef;
+      --text: #10243d;
+      --muted: #4d6785;
+      --ok: #0e6f56;
+      --ok-bg: #e7f7f2;
+      --warn: #a64b00;
+      --warn-bg: #fff4e6;
+      --danger: #b42318;
+      --danger-bg: #fef0ee;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background-color: var(--jp-mist);
+      /* Subtle Japanese Seigaiha (blue ocean wave) pattern */
+      background-image:
+        radial-gradient(circle at 100% 150%, var(--jp-mist) 24%, #dceaf7 25%, #dceaf7 28%, var(--jp-mist) 29%, var(--jp-mist) 36%, #dceaf7 36%, #dceaf7 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, var(--jp-mist) 24%, #dceaf7 25%, #dceaf7 28%, var(--jp-mist) 29%, var(--jp-mist) 36%, #dceaf7 36%, #dceaf7 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, #dceaf7 10%, var(--jp-mist) 11%, var(--jp-mist) 23%, #dceaf7 24%, #dceaf7 30%, var(--jp-mist) 31%, var(--jp-mist) 43%, #dceaf7 44%, #dceaf7 50%, var(--jp-mist) 51%, var(--jp-mist) 63%, #dceaf7 64%, #dceaf7 71%, transparent 71%, transparent);
+      background-size: 80px 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0b2547 0%, #154c8f 58%, #2173be 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 10px 26px rgba(13, 43, 82, 0.18);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    header.hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #dcebf9;
+    }
+    .nav-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jp-indigo);
+      margin: 0 0 8px 2px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--jp-border);
+      background: var(--card);
+      color: var(--jp-indigo);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(13, 43, 82, 0.05);
+    }
+    .tab-btn:hover {
+      border-color: var(--jp-sky);
+      background: var(--jp-ice);
+      transform: translateY(-1px);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--jp-indigo), var(--jp-royal));
+      color: #ffffff;
+      border-color: var(--jp-indigo);
+      box-shadow: 0 6px 14px rgba(13, 43, 82, 0.22);
+    }
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--jp-ice);
+      color: var(--jp-royal);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tab-btn.active .tab-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--jp-border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 20px rgba(13, 43, 82, 0.07);
+      animation: fadeIn 0.2s ease;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--jp-indigo);
+      border-left: 5px solid var(--jp-sky);
+      padding-left: 11px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 820px;
+    }
+    th, td {
+      border: 1px solid var(--jp-border);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--jp-ice);
+      color: var(--jp-indigo);
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-blue { background: var(--jp-ice); color: var(--jp-royal); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .step-item {
+      border: 1px solid var(--jp-border);
+      background: #f9fcff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .step-badge {
+      background: var(--jp-royal);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-item strong {
+      color: var(--jp-indigo);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: #f7fbff;
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .calc-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jp-indigo);
+    }
+    .calc-grid input, .calc-grid select {
+      padding: 9px 10px;
+      border: 1px solid var(--jp-border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+    .calc-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-card .val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--jp-royal);
+    }
+    .stat-card.highlight {
+      background: var(--jp-ice);
+      border-color: var(--jp-sky);
+    }
+    .err-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .err-card {
+      border: 1px solid #f2cbc6;
+      background: var(--danger-bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .err-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--danger);
+    }
+    .err-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #4a1c17;
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .map-card {
+      border: 1.5px solid var(--jp-border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f9fcff;
+    }
+    .map-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--jp-indigo);
+    }
+    .map-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--jp-border);
+      margin-bottom: 10px;
+    }
+    .empty-hint {
+      text-align: center;
+      padding: 28px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px dashed var(--jp-sky);
+      border-radius: 14px;
+      color: var(--jp-royal);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    a.kix-link {
+      color: var(--jp-royal);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="hero-tag">JAPAN TAX REFUND 2026｜2026年11月1日新制・關西機場 KIX 攻略</span>
+      <h1>日本退稅新制攻略 （2026不要岡山要姫路版）</h1>
+      <p>改行「先含稅付款、離境寄艙前海關確認、後退稅」制度。同店同日滿未稅 ¥5,000、法定消費稅率 10%，須於購買後 90 日內完成確認並出境。</p>
+    </header>
+
+    <p class="nav-label">按下面掣揀你想睇嘅項目（再按一次可收起）：</p>
+    <div class="nav-grid" role="tablist">
+      <button class="tab-btn" type="button" data-target="sec1">
+        <span class="tab-num">1</span>所有退稅公司 / 退稅率 / 登記與使用 Steps
+      </button>
+      <button class="tab-btn" type="button" data-target="sec2">
+        <span class="tab-num">2</span>通用流程（信用卡退｜購買當日）
+      </button>
+      <button class="tab-btn" type="button" data-target="sec3">
+        <span class="tab-num">3</span>通用流程（現金退｜購買當日）
+      </button>
+      <button class="tab-btn" type="button" data-target="sec4">
+        <span class="tab-num">4</span>通用流程（信用卡退｜離境當日）
+      </button>
+      <button class="tab-btn" type="button" data-target="sec5">
+        <span class="tab-num">5</span>通用流程（現金退｜離境當日）
+      </button>
+      <button class="tab-btn" type="button" data-target="sec6">
+        <span class="tab-num">6</span>實退金計算機
+      </button>
+      <button class="tab-btn" type="button" data-target="sec7">
+        <span class="tab-num">7</span>退稅常犯錯誤
+      </button>
+      <button class="tab-btn" type="button" data-target="sec8">
+        <span class="tab-num">8</span>關西機場退稅 Counter 位置及平面圖
+      </button>
+    </div>
+
+    <div id="emptyHint" class="empty-hint">
+      請先按上方 1 至 8 任何一個按鈕，開啟對應嘅退稅內容。
+    </div>
+
+    <!-- Section 1 -->
+    <section id="sec1" class="panel">
+      <h2>1）所有退稅公司名 / 退稅率 / 登記 STEPS / 使用 STEPS</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%;">退稅公司 / 系統</th>
+              <th style="width: 21%;">手續費及實際退稅率<br><small>(法定 10% 扣除手續費)</small></th>
+              <th style="width: 31%;">登記 STEPS</th>
+              <th style="width: 31%;">使用 STEPS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>J-TaxRefund</strong><br>
+                <small>(J&amp;J Tax Free 系統)</small><br><br>
+                <small>代表商戶：唐吉訶德（Donki）、BicCamera、松本清、Cocokara Fine、鶴羽藥妝、GU、UNIQLO、ABC Mart、松屋銀座、駿河屋</small>
+              </td>
+              <td>
+                <span class="pill pill-ok">實退約 6% – 10%</span><br>
+                手續費：<strong>0% – 4%</strong>（多按未稅價計）<br>
+                • Donki / BicCamera / 多慶屋 / 鶴羽 / LABI：扣 0%（實退 10%）<br>
+                • 松本清 / Cocokara Fine：扣 0.33%（實退 9.67%）<br>
+                • GU / UNIQLO / 東武：扣約 1%<br>
+                • ABC Mart：扣約 1.5%<br>
+                • 伊藤洋華堂：扣 1.65%<br>
+                • 松屋銀座：按含稅價扣 2.15%<br>
+                • 駿河屋：扣 4%
+              </td>
+              <td>
+                1. 用網頁版操作即可（毋須下載 App），掃收據 QR code 進入網站。<br>
+                2. 首次註冊填電郵與密碼，<strong>若遇註冊失敗，請查收第一封確認信並使用該封信內的第一組 ID 登入</strong>，再補填護照資料。<br>
+                3. 綁定信用卡或帳戶；同系統之後購物會自動帶入護照記錄。
+              </td>
+              <td>
+                1. 結帳出示護照先付含稅價，保留含 QR code 收據。<br>
+                2. 退卡可返酒店或回國後 90 日內完成登記；退現金可免預先登記。<br>
+                3. 離境寄行李前完成海關確認（綠燈）。<br>
+                4. 退回信用卡，或於支援之機場現金機領日圓。
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>PIE VAT</strong><br><br>
+                <small>代表商戶：三井 Outlet Park、LaLaport、澀谷 109、Montbell</small>
+              </td>
+              <td>
+                <span class="pill pill-ok">實退約 6.64% – 8.5%</span><br>
+                手續費：<strong>約 1.5% – 3%</strong>（部分另加 0.28% – 0.36%）<br>
+                • 三井 Outlet / LaLaport：扣 1.5%<br>
+                • 澀谷 109：扣 1.55%<br>
+                • Montbell：扣 1.5% – 3%（視分店／商場）
+              </td>
+              <td>
+                1. 下載並開啟 <strong>PIE VAT App</strong>（少數須用 App 之平台）。<br>
+                2. 建立帳戶並填寫個人聯絡資料。<br>
+                3. 綁定信用卡或支援之電子帳戶（<strong>不設機場現金退稅</strong>）。<br>
+                4. 確認商戶退稅單已同步至 App。
+              </td>
+              <td>
+                1. 購物出示護照先付含稅價，保留單據。<br>
+                2. 確認 App 內已顯示消費明細。<br>
+                3. 寄艙前帶齊貨品與護照完成海關確認。<br>
+                4. 出境後等待入帳（一般約 15 個工作天，曾有延遲）。
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Global Blue</strong><br><br>
+                <small>代表商戶：SUGI 藥局、高島屋、阪急百貨、大丸、松坂屋、Yodobashi、GINZA SIX</small>
+              </td>
+              <td>
+                <span class="pill pill-ok">實退約 7.7% – 8.4%</span><br>
+                手續費：<strong>約 1.6% – 2.3%</strong><br>
+                • SUGI 藥局：扣 1.6%<br>
+                • 高島屋 / 阪急：級距式 1.6% – 2.3%<br>
+                • 大丸 / 松坂屋 / Yodobashi（退卡）：扣 2.3%<br>
+                • Yodobashi 市區櫃檯領現金：傳媒實測收 5%（¥150–¥500）
+              </td>
+              <td>
+                1. 掃描退稅單 QR code 或登入 Global Blue 網頁版。<br>
+                2. 核對護照資料與聯絡方式。<br>
+                3. <strong>退信用卡建議優先綁定 JCB 卡（尤其日圓雙幣卡）</strong>，避免部分 Visa/Mastercard 匯率換算扣較多。
+              </td>
+              <td>
+                1. 購物出示護照先付含稅價（百貨公司多於統一櫃檯辦理）。<br>
+                2. 退卡可返酒店／回國後登記；退現金可免預先登記直接於支援機台刷護照。<br>
+                3. 寄行李前過海關確認。<br>
+                4. 自動退回信用卡（約 3–5 日）或於支援機台領日圓。
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>JPrefund</strong><br><br>
+                <small>代表商戶：阿卡將本舖、AEON、GRAND FRONT OSAKA、3COINS、LOFT、PARCO、思夢樂、FANCL</small>
+              </td>
+              <td>
+                <span class="pill pill-warn">實退約 3.6% – 9%</span><br>
+                手續費：<strong>約 1% – 3.5%</strong> 或定額 <strong>¥320</strong><br>
+                • 阿卡將本舖：按含稅價扣 1.1%<br>
+                • AEON / GRAND FRONT OSAKA：扣 1.5%<br>
+                • FANCL：扣 3.5%<br>
+                • 3COINS：定額扣 ¥320（買滿 ¥5,000 相當於扣 6.4%）
+              </td>
+              <td>
+                1. 先掃描護照並完成人臉／身分驗證。<br>
+                2. 再掃描收據 QR code 進入網頁填地址、電話等聯絡資料。<br>
+                3. <strong>即使打算機場退現金，亦須預先於 JPrefund 網站完成註冊。</strong>
+              </td>
+              <td>
+                1. 結帳出示護照付含稅價，保留含 QR code 單據。<br>
+                2. 預先完成網站開戶及單據綁定（同帳戶之後再買只需確認記錄）。<br>
+                3. 寄行李前過海關確認。<br>
+                4. 按所選方式退回帳戶／信用卡或指定渠道。
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Global Tax Free / Planet</strong><br><br>
+                <small>代表商戶：沖繩 iias 豐崎、Ashibinaa Outlet、PARCO CITY 統一櫃檯</small>
+              </td>
+              <td>
+                <span class="pill pill-ok">實退約 7.5%</span><br>
+                手續費：<strong>約 2.5%</strong>（多按未稅價計）
+              </td>
+              <td>
+                1. 於商場／Outlet 統一退稅櫃檯出示護照及當日正本收據。<br>
+                2. 掃描收據 QR code 並填寫聯絡資料。<br>
+                3. 選擇退款渠道。
+              </td>
+              <td>
+                1. 各店先付含稅價並儲起正本收據。<br>
+                2. 當日到統一櫃檯合併辦理退稅登記。<br>
+                3. 寄行李前完成機場海關確認。<br>
+                4. 核准後由平台發放退款。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">日本市面合資格退稅服務業者達十多間以上，以上為旅客最常遇到嘅 5 大主流平台；其他平台亦須視乎商戶收據指示操作（如影片中機場現金機亦曾見支援「Detex」等業者）。</p>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec2" class="panel">
+      <h2>2）通用流程（用信用卡退｜購買當日）</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">Step 1</span>
+          <div><strong>確認達標並出示護照</strong>同店同日消費滿未稅 ¥5,000，結帳前告知店員要辦理退稅並遞交護照登載購買記錄。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 2</span>
+          <div><strong>先以含稅價付款（付款卡與退稅卡可不同）</strong>新制須先付含稅價。用現金、電子支付或 A 卡付款，之後綁定 B 卡收退款（或家人集中退落同一張卡）實測均可。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 3</span>
+          <div><strong>領取明細及記低配合嘅退稅公司</strong>收好印有 QR code 嘅收據；該 QR code 係連去商戶合作退稅公司網站之用，<strong>毋須急住企喺櫃檯即時填完</strong>（可返酒店或回國後 90 日內登記）。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 4</span>
+          <div><strong>大額單建議即晚核對記錄</strong>若擔心店員掃護照時誤判日期導致漏登，可於消費後數分鐘掃 QR code 登入確認明細已出現；並記住離境海關確認前切勿拆封或使用貨品。</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec3" class="panel">
+      <h2>3）通用流程（用現金退｜購買當日）</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">Step 1</span>
+          <div><strong>確認退稅業者支援機場現金退稅</strong>結帳前問清店員配合邊間退稅公司，以及是否可於離境機場（如關西機場）領取日圓現金（例如 PIE VAT 唔支援退現金）。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 2</span>
+          <div><strong>出示護照並先付含稅價</strong>由店員掃描護照將消費資料上傳系統，再取回含 QR code 嘅明細正本。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 3</span>
+          <div><strong>按退稅公司決定當日要不要上網註冊</strong>若為 <strong>JPrefund</strong>，仍須預先於網站完成護照及個人資料註冊；若為 <strong>J-TaxRefund 或 Global Blue</strong>，實測可免預先註冊，離境時直接喺支援機台掃護照讀取。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 4</span>
+          <div><strong>原封不動保管整張單所有貨品</strong>同單只要少帶一件，或喺日本境內開封／食咗／用咗其中一件，整張單都會失去退稅資格。</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="sec4" class="panel">
+      <h2>4）通用流程（用信用卡退｜離境當日）</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">Step 1</span>
+          <div><strong>託運行李前完成「海關確認」（最關鍵）</strong>未完成海關確認前千祈唔好寄艙。帶齊護照、單據及全部未拆封退稅品（包括液體），於關西機場 T1 4樓或 T2 1樓辦理。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 2</span>
+          <div><strong>二選一完成驗證：自助機 或 Visit Japan Web</strong>可於「海關退稅手續自助機」掃護照（毋須登機證），或連上指定專用 Wi-Fi 後於 Visit Japan Web 按指示確認。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 3</span>
+          <div><strong>確認結果：綠燈放行 / 紅燈人工檢查</strong>顯示<strong>綠燈（Approved）</strong>即可去寄行李及過安檢；若亮<strong>紅燈（打叉）</strong>，須帶齊所有貨品往海關檢查區由職員查驗。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 4</span>
+          <div><strong>核對或補登信用卡資料等入帳</strong>過關後毋須排現金機；如未填卡號，返港後 90 日內登入各退稅公司網站補登即可（Global Blue 優先用 JCB 卡）。</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="sec5" class="panel">
+      <h2>5）通用流程（用現金退｜離境當日）</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">Step 1</span>
+          <div><strong>寄艙前先做海關確認</strong>同樣須於託運行李前完成自助機掃護照或 Visit Japan Web 驗證，確定取得<strong>綠燈</strong>（紅燈須先完成人工查驗）。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 2</span>
+          <div><strong>辦理登機、寄行李並通過出境審查</strong>關西機場嘅現金退稅櫃檯及自助機設於<strong>出境審查後</strong>嘅管制區內。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 3</span>
+          <div><strong>前往現金退稅自助機／人工櫃檯掃護照</strong>T1 設於 3樓（人工櫃檯 06:45–22:00；自助機 24小時），T2 設於 1樓（自助機 24小時）。點選繁體中文並掃護照，畫面會列出該機台支援業者及手續費。</div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">Step 4</span>
+          <div><strong>領取日圓現金並保留收據（留意零頭及漏單）</strong>機台一般只吐出可找續面額（如紙幣／¥500／¥100），個位數零頭未必退到；若某商戶未列於該機台合作名單，返港後再上網補登改退信用卡即可。</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="sec6" class="panel">
+      <h2>6）實退金計算機</h2>
+      <div class="calc-grid">
+        <label>
+          計算基準
+          <select id="basis">
+            <option value="excl" selected>按未稅價輸入 (¥)</option>
+            <option value="incl">按含稅價輸入 (¥，自動除 1.1)</option>
+          </select>
+        </label>
+        <label>
+          消費金額 (¥)
+          <input id="amount" type="number" min="0" step="500" value="10000" />
+        </label>
+        <label>
+          退稅公司 / 商戶手續費率
+          <select id="fee">
+            <option value="0">0%｜J-TaxRefund（Donki / BicCamera 退卡）</option>
+            <option value="0.0033">0.33%｜J-TaxRefund（松本清 / Cocokara）</option>
+            <option value="0.01">1.0%｜J-TaxRefund（GU / UNIQLO 參考）</option>
+            <option value="0.015" selected>1.5%｜PIE VAT（三井 Outlet）/ JPrefund（AEON）</option>
+            <option value="0.016">1.6%｜Global Blue（SUGI 藥局）</option>
+            <option value="0.023">2.3%｜Global Blue（大丸 / 高島屋細額 / Yodobashi 退卡）</option>
+            <option value="0.025">2.5%｜Global Tax Free / Planet（沖繩商場）</option>
+            <option value="0.035">3.5%｜JPrefund（FANCL）</option>
+            <option value="0.04">4.0%｜J-TaxRefund（駿河屋）</option>
+          </select>
+        </label>
+        <label>
+          定額手續費 (¥，如 3COINS 填 320)
+          <input id="fixedFee" type="number" min="0" step="10" value="0" />
+        </label>
+      </div>
+      <div class="calc-cards">
+        <div class="stat-card">
+          <div class="label">未稅金額</div>
+          <div class="val" id="outExcl">¥10,000</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">法定消費稅 (10%)</div>
+          <div class="val" id="outTax">¥1,000</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">扣除手續費合計</div>
+          <div class="val" id="outFee">¥150</div>
+        </div>
+        <div class="stat-card highlight">
+          <div class="label">預計實退金額（實際退稅率）</div>
+          <div class="val" id="outNet">¥850 (8.50%)</div>
+        </div>
+      </div>
+      <p class="note">註：如未稅金額低於 ¥5,000，將未達同店同日退稅門檻；實際入帳亦可能受信用卡匯差或機場現金機零頭取整影響。</p>
+    </section>
+
+    <!-- Section 7 -->
+    <section id="sec7" class="panel">
+      <h2>7）退稅常犯錯誤</h2>
+      <div class="err-grid">
+        <div class="err-card">
+          <h3>錯誤 1：未做海關確認就先寄艙</h3>
+          <p>只要冇喺託運行李前完成自助機掃護照或 Visit Japan Web 驗證，就算已經上網填咗卡號都唔會退到錢。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 2：境內拆封、食咗或少帶一件</h3>
+          <p>同一張收據入面只要有一件食品、藥妝或商品已開封使用或遺漏未帶，整張單都會喪失退稅資格。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 3：國內線轉國際線時直掛行李</h3>
+          <p>由日本國內機場轉機去關西機場出境時，切勿將退稅品直掛目的地，須隨身攜帶以便喺關西機場受檢。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 4：J-TaxRefund 誤用最新確認信 ID</h3>
+          <p>重複按註冊會收到多封確認信，但系統只認<strong>第一封信嘅 ID</strong>；用新 ID 登入會一直註冊失敗。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 5：以為所有退稅公司都可機場領現金</h3>
+          <p>例如 PIE VAT 唔支援退現金；另外 JPrefund 就算想領現金，亦須預先於網站完成開戶註冊。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 6：Global Blue 亂綁信用卡蝕匯率</h3>
+          <p>實測部分 Visa / Mastercard 經 Global Blue 匯率換算扣得較多；建議優先綁定 <strong>JCB 卡</strong>（尤其日圓雙幣卡）。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 7：誤以為超過 90 日或提前一日可辦</h3>
+          <p>關西機場海關確認僅限<strong>離開日本當天</strong>辦理，且購買日起計必須喺 <strong>90 日內</strong>完成確認及出境。</p>
+        </div>
+        <div class="err-card">
+          <h3>錯誤 8：冇留意定額手續費門檻</h3>
+          <p>例如 3COINS 等採定額扣費（如 ¥320），只買剛滿未稅 ¥5,000 會被扣走超過一半稅款。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8 -->
+    <section id="sec8" class="panel">
+      <h2>8）關西機場（KIX）退稅 Counter 位置及動線平面示意圖</h2>
+      <p style="margin-top:0;font-size:14px;">地址：大阪府泉佐野市泉州空港北 1（關西國際機場 KIX）。官方即時互動地圖（Platinumaps）可於 <a class="kix-link" href="https://www.kansai-airport.or.jp/tw/tax-refund" target="_blank" rel="noopener">關西機場官方退稅專頁</a> 開啟全螢幕檢視。</p>
+
+      <div class="map-grid">
+        <div class="map-card">
+          <h3>第 1 航廈（T1）動線示意圖</h3>
+          <svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="關西機場第1航廈退稅平面示意圖">
+            <rect x="10" y="10" width="400" height="106" rx="10" fill="#eef6fc" stroke="#2575c0" stroke-width="1.5"/>
+            <text x="22" y="32" font-size="13" font-weight="bold" fill="#0d2b52">4F 國際線出境大廳（安檢・寄艙前）</text>
+            <rect x="22" y="44" width="178" height="58" rx="7" fill="#164b8a"/>
+            <text x="32" y="65" font-size="11.5" font-weight="bold" fill="#ffffff">海關退稅自助機 / 檢查區</text>
+            <text x="32" y="83" font-size="10.5" fill="#dcebf9">自助機 24H｜職員：報到至安檢完</text>
+            <rect x="212" y="44" width="186" height="58" rx="7" fill="#ffffff" stroke="#164b8a" stroke-width="1.2"/>
+            <text x="222" y="65" font-size="11.5" font-weight="bold" fill="#0d2b52">VJW 專用 Wi-Fi 區</text>
+            <text x="222" y="83" font-size="10.5" fill="#4d6785">掃現場 QR 連線（免輸入密碼）</text>
+
+            <path d="M210 116 L210 134" stroke="#0d2b52" stroke-width="2.5" marker-end="url(#arrowT1)"/>
+            <text x="220" y="129" font-size="10.5" font-weight="bold" fill="#0d2b52">綠燈後：託運行李 → 安檢 → 出境審查</text>
+
+            <rect x="10" y="138" width="400" height="100" rx="10" fill="#e7f7f2" stroke="#0e6f56" stroke-width="1.5"/>
+            <text x="22" y="160" font-size="13" font-weight="bold" fill="#0e6f56">3F 出境審查後（管制區內）</text>
+            <rect x="22" y="172" width="376" height="52" rx="7" fill="#0e6f56"/>
+            <text x="34" y="194" font-size="12" font-weight="bold" fill="#ffffff">現金退稅櫃檯 &amp; 現金退稅自助機</text>
+            <text x="34" y="212" font-size="10.5" fill="#d9f5ec">人工櫃檯：06:45 – 22:00 ｜ 現金退稅自助機：24 小時</text>
+            <defs>
+              <marker id="arrowT1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d2b52"/>
+              </marker>
+            </defs>
+          </svg>
+          <p class="note" style="margin:0;">出境審查後嘅免稅店及 KIX DUTY FREE 網上預約取貨（僅限 T1）均直接免稅結帳，毋須再辦退稅。</p>
+        </div>
+
+        <div class="map-card">
+          <h3>第 2 航廈（T2）動線示意圖</h3>
+          <svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="關西機場第2航廈退稅平面示意圖">
+            <rect x="10" y="10" width="400" height="106" rx="10" fill="#eef6fc" stroke="#2575c0" stroke-width="1.5"/>
+            <text x="22" y="32" font-size="13" font-weight="bold" fill="#0d2b52">1F 國際線出境大廳（安檢・寄艙前）</text>
+            <rect x="22" y="44" width="178" height="58" rx="7" fill="#164b8a"/>
+            <text x="32" y="65" font-size="11.5" font-weight="bold" fill="#ffffff">海關退稅自助機 / 檢查區</text>
+            <text x="32" y="83" font-size="10.5" fill="#dcebf9">自助機 24H｜職員：報到至安檢完</text>
+            <rect x="212" y="44" width="186" height="58" rx="7" fill="#ffffff" stroke="#164b8a" stroke-width="1.2"/>
+            <text x="222" y="65" font-size="11.5" font-weight="bold" fill="#0d2b52">VJW 指定 Wi-Fi 區</text>
+            <text x="222" y="83" font-size="10.5" fill="#4d6785">掃現場 QR 連線（免輸入密碼）</text>
+
+            <path d="M210 116 L210 134" stroke="#0d2b52" stroke-width="2.5" marker-end="url(#arrowT2)"/>
+            <text x="220" y="129" font-size="10.5" font-weight="bold" fill="#0d2b52">綠燈後：託運行李 → 安檢 → 出境審查</text>
+
+            <rect x="10" y="138" width="400" height="100" rx="10" fill="#e7f7f2" stroke="#0e6f56" stroke-width="1.5"/>
+            <text x="22" y="160" font-size="13" font-weight="bold" fill="#0e6f56">1F 出境審查後（管制區內）</text>
+            <rect x="22" y="172" width="376" height="52" rx="7" fill="#0e6f56"/>
+            <text x="34" y="194" font-size="12" font-weight="bold" fill="#ffffff">現金退稅自助機</text>
+            <text x="34" y="212" font-size="10.5" fill="#d9f5ec">使用時間：24 小時（不設人工現金退稅櫃檯）</text>
+            <defs>
+              <marker id="arrowT2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d2b52"/>
+              </marker>
+            </defs>
+          </svg>
+          <p class="note" style="margin:0;">以上為官方樓層與管制區前後相對位置示意圖；精準櫃位點位請於機場按官方 Platinumaps 地圖導航。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    const emptyHint = document.getElementById("emptyHint");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const targetPanel = document.getElementById(targetId);
+        const alreadyActive = btn.classList.contains("active");
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+
+        if (alreadyActive) {
+          emptyHint.style.display = "block";
+        } else {
+          btn.classList.add("active");
+          targetPanel.classList.add("active");
+          emptyHint.style.display = "none";
+        }
+      });
+    });
+
+    const basisEl = document.getElementById("basis");
+    const amountEl = document.getElementById("amount");
+    const feeEl = document.getElementById("fee");
+    const fixedFeeEl = document.getElementById("fixedFee");
+    const outExcl = document.getElementById("outExcl");
+    const outTax = document.getElementById("outTax");
+    const outFee = document.getElementById("outFee");
+    const outNet = document.getElementById("outNet");
+
+    function updateCalc() {
+      const raw = Math.max(0, Number(amountEl.value) || 0);
+      const excl = basisEl.value === "incl" ? raw / 1.1 : raw;
+      const tax = excl * 0.1;
+      const pctFee = excl * (Number(feeEl.value) || 0);
+      const fixedFee = Math.max(0, Number(fixedFeeEl.value) || 0);
+      const totalFee = pctFee + fixedFee;
+      const net = Math.max(0, Math.round(tax - totalFee));
+      const effPct = excl > 0 ? ((net / excl) * 100).toFixed(2) : "0.00";
+
+      outExcl.textContent = `¥${Math.round(excl).toLocaleString("en-US")}`;
+      outTax.textContent = `¥${Math.round(tax).toLocaleString("en-US")}`;
+      outFee.textContent = `¥${Math.round(totalFee).toLocaleString("en-US")}`;
+      outNet.textContent = `¥${net.toLocaleString("en-US")} (${effPct}%)`;
+    }
+
+    [basisEl, amountEl, feeEl, fixedFeeEl].forEach((el) => {
+      el.addEventListener("input", updateCalc);
+      el.addEventListener("change", updateCalc);
+    });
+    updateCalc();
+  </script>
+</body>
+</html>
